@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Data (raw CSVs are large)
+data/raw/*.csv
+data/processed/*.pkl
+data/processed/*.npy
+data/samples/*.csv
+
+# Models
+models/checkpoints/*.pt
+models/checkpoints/*.pth
+models/exports/*.onnx
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Results
+results/logs/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.key
+*.pem
+.env

@@ -1,0 +1,44 @@
+# ── Model Architecture Config ────────────────────────────────────────
+architecture:
+  name: BiLSTM_CNN_Ensemble
+  version: "1.0"
+
+lstm:
+  input_dim: 78
+  hidden_dim: 256
+  num_layers: 2
+  bidirectional: true
+  dropout: 0.3
+  layer_norm: true
+
+cnn:
+  input_channels: 1
+  filters: [128, 256, 128]
+  kernel_size: 3
+  pool_size: 2
+
+fusion:
+  method: concatenation
+  hidden_dim: 512
+
+classifier:
+  hidden_dims: [512, 256]
+  num_classes: 15
+  dropout: 0.3
+
+classes:
+  0: BENIGN
+  1: DoS_Hulk
+  2: DoS_GoldenEye
+  3: DoS_Slowloris
+  4: DoS_Slowhttptest
+  5: Heartbleed
+  6: FTP_Patator
+  7: SSH_Patator
+  8: WebAttack_BruteForce
+  9: WebAttack_XSS
+  10: WebAttack_SQLi
+  11: Infiltration
+  12: Bot
+  13: PortScan
+  14: DDoS

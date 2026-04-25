@@ -1,0 +1,33 @@
+# ── Training Configuration ──────────────────────────────────────────
+data:
+  raw_dir: data/raw/
+  processed_dir: data/processed/
+  train_file: train.pkl
+  val_file: val.pkl
+  test_file: test.pkl
+  window_size: 50
+  num_classes: 15
+
+model:
+  input_dim: 78
+  lstm_hidden: 256
+  lstm_layers: 2
+  lstm_dropout: 0.3
+  cnn_filters: 128
+  fc_hidden: 512
+  dropout: 0.3
+
+training:
+  epochs: 50
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 7
+  scheduler: cosine_annealing
+  seed: 42
+
+logging:
+  log_dir: results/logs/
+  checkpoint_dir: models/checkpoints/
+  save_best_only: true
+  metrics: [accuracy, f1_macro, roc_auc]

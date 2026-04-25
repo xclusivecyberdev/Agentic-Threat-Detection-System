@@ -1,0 +1,22 @@
+# ── Agent Configuration ─────────────────────────────────────────────
+agent:
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_iterations: 5
+  memory_window: 20         # last N incidents kept in context
+
+thresholds:
+  auto_block: 0.95          # confidence above this → auto block IP
+  auto_alert: 0.80          # confidence above this → raise alert
+  escalate_human: 0.60      # confidence below this → escalate
+
+policy:
+  block_duration_seconds: 3600
+  max_auto_blocks_per_hour: 50
+  whitelist_ips:
+    - 127.0.0.1
+    - 10.0.0.1
+
+logging:
+  incident_log: results/logs/incidents.jsonl
+  decision_log: results/logs/agent_decisions.jsonl
